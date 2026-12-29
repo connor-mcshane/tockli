@@ -7705,6 +7705,41 @@ function TaskCard({
           </div>
         ) : null}
 
+        {subtaskCount > 0 ? (
+          <div
+            aria-label={`${completedSubtasks} of ${subtaskCount} subtasks complete`}
+            className="mt-3 border-t border-[var(--border)] pt-2.5"
+          >
+            <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--subtle)]">
+              Subtasks
+            </p>
+            <ul className="space-y-1">
+              {task.subtasks.map((subtask) => (
+                <li
+                  key={subtask.id}
+                  className={`flex min-w-0 items-start gap-2 text-xs leading-4 ${
+                    subtask.done
+                      ? "text-[var(--subtle)] line-through"
+                      : "text-[var(--foreground-soft)]"
+                  }`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`mt-0.5 flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded border ${
+                      subtask.done
+                        ? "border-[var(--green)] bg-[var(--green)] text-white"
+                        : "border-[var(--border-strong)] bg-[var(--surface-muted)]"
+                    }`}
+                  >
+                    {subtask.done ? <Check size={10} strokeWidth={3} /> : null}
+                  </span>
+                  <span className="min-w-0 break-words">{subtask.title}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+
         <div className="mt-3 flex items-center justify-between gap-2 text-[11px] text-[var(--muted)]">
           <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
             {task.spent > 0 ? (
